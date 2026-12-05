@@ -5,6 +5,7 @@ import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.WebDriver;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.openqa.selenium.By;
 public class LoginSteps {
 
     private final WebDriver driver;
@@ -25,7 +26,9 @@ public class LoginSteps {
 
     @When("se completa el formulario con el usuario {string} y la contraseña {string} y se presiona Login")
     public void completarFormularioLogin(String usuario, String contrasena) {
-
+        driver.findElement(By.id("username")).sendKeys(usuario);
+        driver.findElement(By.id("password")).sendKeys(contrasena);
+        driver.findElement(By.id("loginBtn")).click();
     }
 
     @Then("se verifica que aparece el mensaje {string}")
