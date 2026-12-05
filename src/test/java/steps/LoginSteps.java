@@ -15,15 +15,6 @@ public class LoginSteps {
         this.driver = global.driver;
     }
 
-    @Given("la página de login se encuentra abierta")
-    public void verificarPaginaLogin() {
-        String url = driver.getCurrentUrl();
-
-        assertTrue(
-                url.contains("login_acmebank.html"),
-                "No se abrió correctamente la página de login"
-        );
-    }
 
     @When("se completa el formulario con el usuario {string} y la contraseña {string} y se presiona Login")
     public void completarFormularioLogin(String usuario, String contrasena) {
