@@ -6,6 +6,7 @@ import io.cucumber.java.en.Then;
 import org.openqa.selenium.WebDriver;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.openqa.selenium.By;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 public class LoginSteps {
 
     private final WebDriver driver;
@@ -33,6 +34,8 @@ public class LoginSteps {
 
     @Then("se verifica que aparece el mensaje {string}")
     public void verificarMensaje(String mensaje) {
+        String mensajeObtenido = driver.findElement(By.id("mensaje")).getText();
 
+        assertEquals(mensaje, mensajeObtenido);
     }
 }
